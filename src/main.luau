@@ -123,7 +123,10 @@ local function luau_setfflag(name, fflag_type, value)
 end
 
 local function luau_getfflag(name, fflag_type)
-    fflag_type = fflag_type or detect_type(name)
+    local bare, ptype = strip_prefix(name)
+    name = bare
+    fflag_type = fflag_type or (ptype ~= "unknown" and ptype) or detect_type(name)
+
     local address = FVariables[name]
     if not address then
         return nil
