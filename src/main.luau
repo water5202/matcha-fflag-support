@@ -129,7 +129,7 @@ local function luau_getfflag(name, fflag_type)
 
     local success, result = pcall(function()
         if fflag_type == "boolean" then
-            return memory_read("byte", base + address)
+            return memory_read("byte", base + address) == 1
         elseif fflag_type == "double" then
             return memory_read("double", base + address)
         elseif fflag_type == "int" then
