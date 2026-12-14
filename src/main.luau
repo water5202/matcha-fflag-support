@@ -1,5 +1,6 @@
 repeat task.wait() until game:IsLoaded()
 repeat task.wait() until pcall(getbase) and (getbase() or 0) ~= 0
+repeat task.wait() until pcall(_G) and _G ~= nil 
 
 local base = getbase()
 local FVariables = {}
