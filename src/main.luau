@@ -83,7 +83,14 @@ local function detect_type(name)
 end
 
 local function luau_setfflag(name, fflag_type, value)
-    fflag_type = fflag_type or detect_type(name)
+    if value == nil and fflag_type ~= nil then
+        fflag_type, value = nil, fflag_type
+    end
+
+    local bare, ptype = strip_prefix(name)
+    name = bare
+    fflag_type = fflag_type or (ptype ~= "unknown" and ptype) or detect_type(name)
+
     local address = FVariables[name]
     if not address then
         warn("invalid fflag "..tostring(name))
@@ -93,6 +100,10 @@ local function luau_setfflag(name, fflag_type, value)
     local success = pcall(function()
         if fflag_type == "boolean" then
             memory_write("byte", base + address, (value == true or value == "True" or value == 1 or value == "1") and 1 or 0)
+        elseif fflag_type == "double" then
+            memory_write("double", base + address, tonumber(value))
+        elseif fflag_type == "int" then
+            memory_write("int", base + address, tonumber(value))
         elseif fflag_type == "number" then
             if tostring(value):match("%.%d") then
                 memory_write("double", base + address, tonumber(value))
