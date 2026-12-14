@@ -166,4 +166,4 @@ repeat task.wait() until _G ~= nil
 _G.luau_setfflag = luau_setfflag
 _G.luau_getfflag = luau_getfflag
 
-task.wait(1)
+task.wait(2.5)
