@@ -161,6 +161,5 @@ if success and result then
     end
 end
 
-repeat task.wait() until _G ~= nil
 _G.luau_setfflag = luau_setfflag
 _G.luau_getfflag = luau_getfflag
