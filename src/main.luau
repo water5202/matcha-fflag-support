@@ -1,3 +1,4 @@
+repeat task.wait() until game:IsLoaded()
 local base = getbase()
 local FVariables = {}
 
