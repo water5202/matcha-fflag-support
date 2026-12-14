@@ -1,4 +1,4 @@
-repeat task.wait() until game:IsLoaded()
+if not game:IsLoaded() then game.Loaded:Wait() end
 local base = getbase()
 local FVariables = {}
 
