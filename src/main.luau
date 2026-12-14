@@ -1,6 +1,5 @@
 repeat task.wait() until game:IsLoaded()
 repeat task.wait() until pcall(getbase) and (getbase() or 0) ~= 0
-repeat task.wait() until pcall(_G) and _G ~= nil
 
 local base = getbase()
 local FVariables = {}
@@ -163,5 +162,6 @@ if success and result then
     end
 end
 
+task.wait(1.5)
 _G.luau_setfflag = luau_setfflag
 _G.luau_getfflag = luau_getfflag
