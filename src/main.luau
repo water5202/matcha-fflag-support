@@ -1,5 +1,5 @@
 repeat task.wait() until game:IsLoaded()
-repeat task.wait() until pcall(getbase) and (getbase() or 0) ~= 0)
+repeat task.wait() until pcall(getbase) and (getbase() or 0) ~= 0
 
 local base = getbase()
 local FVariables = {}
