@@ -2,6 +2,7 @@ repeat task.wait() until game:IsLoaded()
 
 local base = getbase()
 local FVariables = {}
+local offsets = _G.custom_offsets or "https://getvexor.fyi/fflags.hpp"
 
 local prefix_types = {
     DFFlag = "boolean", FFlag = "boolean", SFFlag = "boolean",
@@ -152,7 +153,7 @@ local function luau_getfflag(name, fflag_type)
 end
 
 local success, result = pcall(function()
-    return game:HttpGet("https://getvexor.fyi/fflags.hpp")
+    return httpget(offsets)
 end)
 
 if success and result then
@@ -166,3 +167,4 @@ end
 
 _G.luau_setfflag = luau_setfflag
 _G.luau_getfflag = luau_getfflag
+_G.custom_offsets = nil --// remove the data so nothing else accesses it again
