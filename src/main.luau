@@ -167,4 +167,4 @@ end
 
 _G.luau_setfflag = luau_setfflag
 _G.luau_getfflag = luau_getfflag
-_G.custom_offsets = nil --// remove the data so nothing else accesses it again
+_G.custom_offsets = nil
