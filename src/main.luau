@@ -86,6 +86,7 @@ local function detect_type(name)
 end
 
 local function luau_setfflag(name, fflag_type, value)
+    if not name then error("no name argument") end
     if value == nil and fflag_type ~= nil then
         fflag_type, value = nil, fflag_type
     end
@@ -124,6 +125,7 @@ local function luau_setfflag(name, fflag_type, value)
 end
 
 local function luau_getfflag(name, fflag_type)
+    if not name then error("no name argument") end
     local bare, ptype = strip_prefix(name)
     name = bare
     fflag_type = fflag_type or (ptype ~= "unknown" and ptype) or detect_type(name)
