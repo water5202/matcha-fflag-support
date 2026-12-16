@@ -165,6 +165,6 @@ if success and result then
     end
 end
 
-_G.luau_setfflag = luau_setfflag
-_G.luau_getfflag = luau_getfflag
+_G.luau_setfflag = setfflag
+_G.luau_getfflag = getfflag
 _G.custom_offsets = nil
